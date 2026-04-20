@@ -1,0 +1,21 @@
+{
+  "name": "ROM DIGITAL SOLUTION",
+  "short_name": "ROM DIGITAL",
+  "description": "Kadi ya mwaliko ya kidijitali ya kisasa.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fdfcfb",
+  "theme_color": "#fdfcfb",
+  "icons": [
+    {
+      "src": "https://picsum.photos/seed/invitation/192/192",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://picsum.photos/seed/invitation/512/512",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

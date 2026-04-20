@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Pinyon+Script&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --font-cursive: "Great Vibes", cursive;
+  --font-script: "Pinyon Script", cursive;
+  --font-classic: "Cormorant Garamond", serif;
+}
+
+body {
+  background-color: #fdfcfb;
+  color: #1a1a1a;
+}
+
+/* Wax Seal Effect */
+.wax-seal {
+  background: radial-gradient(circle at 30% 30%, #ffd700, #b8860b);
+  box-shadow: 
+    inset 0 0 10px rgba(0,0,0,0.3),
+    0 4px 8px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.wax-seal::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  height: 80%;
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 50%;
+}
+
+/* Envelope Flap Overlay */
+.envelope-flap {
+  clip-path: polygon(0 0, 100% 0, 50% 50%, 0 0);
+  box-shadow: inset 0 -2px 10px rgba(0,0,0,0.1);
+  border-bottom: 2px solid rgba(0,0,0,0.08); /* More visible flap line */
+}
+
+.envelope-bottom {
+  clip-path: polygon(0 100%, 100% 100%, 50% 50%, 0 100%);
+  border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+.envelope-left {
+  clip-path: polygon(0 0, 50% 50%, 0 100%, 0 0);
+  border-right: 1px solid rgba(0,0,0,0.08);
+}
+
+.envelope-right {
+  clip-path: polygon(100% 0, 100% 100%, 50% 50%, 100% 0);
+  border-left: 1px solid rgba(0,0,0,0.08);
+}

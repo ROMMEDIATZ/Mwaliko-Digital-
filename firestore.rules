@@ -1,0 +1,59 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isAdmin() {
+      return isAuthenticated() && 
+        (request.auth.token.email == "reuben.msaki@gmail.com" && request.auth.token.email_verified == true);
+    }
+    
+    function isValidEvent(data) {
+      return data.title is string && data.title.size() < 200 &&
+             data.adminEmail is string;
+    }
+    
+    function isValidGuest(data) {
+      return data.name is string && data.name.size() < 100 &&
+             (data.rsvpStatus in ['pending', 'attending', 'declining']) &&
+             data.checkedIn is bool;
+    }
+
+    function isValidOrder(data) {
+      return data.clientName is string && data.clientName.size() < 100 &&
+             data.eventTitle is string && data.eventTitle.size() < 200 &&
+             data.status in ['new', 'working', 'completed', 'cancelled'];
+    }
+
+    // Order Rules
+    match /orders/{orderId} {
+      allow create: if isValidOrder(request.resource.data);
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Event Rules
+    match /events/{eventId} {
+      // Anyone can read event details to see the card
+      allow read: if true;
+      // Only admin can create or update events
+      allow write: if isAdmin() && isValidEvent(request.resource.data);
+      
+      // Guest Subcollection
+      match /guests/{guestId} {
+        // Guests can read their own data (we query by guestId)
+        allow read: if true;
+        // Guests can update their rsvpStatus
+        allow update: if (
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rsvpStatus']) &&
+          request.resource.data.rsvpStatus in ['attending', 'declining']
+        ) || isAdmin();
+        // Only admin can create or delete guests
+        allow create, delete: if isAdmin() && isValidGuest(request.resource.data);
+      }
+    }
+  }
+}
